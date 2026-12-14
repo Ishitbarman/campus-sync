@@ -1,0 +1,33 @@
+{
+  "name": "campus-sync",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n server,client \"node --watch server/src/index.js\" \"vite --config client/vite.config.ts\"",
+    "build": "tsc -p client/tsconfig.json && vite build --config client/vite.config.ts",
+    "start": "node server/src/index.js",
+    "test": "node --test --test-concurrency=1 \"server/test/*.test.js\"",
+    "cli": "node server/src/cli.js",
+    "samples": "node scripts/make-samples.js",
+    "screens": "node scripts/screenshots.js"
+  },
+  "dependencies": {
+    "express": "^4.22.3",
+    "multer": "^2.5.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
+    "playwright-core": "^1.66.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.3"
+  }
+}
